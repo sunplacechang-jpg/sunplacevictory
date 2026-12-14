@@ -20,6 +20,9 @@ form{display:flex;flex-direction:column;gap:14px}
 label,.lab{font-size:.85rem;color:var(--muted);letter-spacing:.04em}
 input[type=text]{width:100%;font:600 1.6rem var(--font-num);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.step{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.step button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--fg);font:600 1rem var(--font-num);cursor:pointer}
+.step button:active{background:var(--accent);color:var(--accent-fg)}
 .seg{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
 .seg label{color:var(--fg);letter-spacing:0;display:flex;gap:6px;align-items:center}
 button.go,a.go{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-fg);font:600 1.05rem var(--font-ui);cursor:pointer;text-decoration:none}
@@ -39,7 +42,7 @@ h2{font-size:1rem;margin:0 0 10px}
 <header><h1>完勝數學 QR 查詢</h1><p class="sub">輸入書上的頁碼與題號,直接開啟該題的解析連結。</p></header>
 <section class="panel"><form id="f" autocomplete="off">
 <div class="row">
-<div class="field"><label for="pg">頁碼</label><input id="pg" type="text" inputmode="numeric" placeholder="8"></div>
+<div class="field"><label for="pg">頁碼</label><input id="pg" type="text" inputmode="numeric" placeholder="8"><div class="step"><button type="button" data-d="-10">-10</button><button type="button" data-d="-1">-1</button><button type="button" data-d="1">+1</button><button type="button" data-d="10">+10</button></div></div>
 <div class="field"><label for="qn">題號</label><input id="qn" type="text" inputmode="numeric" placeholder="24"></div>
 </div>
 <div class="seg" role="radiogroup" aria-label="頁碼類型"><span class="lab">頁碼類型</span>
@@ -75,6 +78,7 @@ function show(openIt){
   if(openIt&&hit){const w=window.open(hit,'_blank','noopener');}
 }
 D.min=Math.min(...Object.keys(D.data).map(Number));D.max=Math.max(...Object.keys(D.data).map(Number));
+document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{const n=parseInt($('pg').value,10)||0;$('pg').value=Math.max(1,n+parseInt(b.dataset.d,10));show(false)}));
 $('f').addEventListener('submit',e=>{e.preventDefault();show(false)});
 ['pg','qn'].forEach(i=>$(i).addEventListener('input',()=>show(false)));
 document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>show(false)));
